@@ -10,6 +10,158 @@
     />
   </head>
   <body>
+    <div class="container">
+      <!-- navbar start -->
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">HistoryByYear</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+              <a class="nav-link" aria-current="page" href="#">Home</a>
+              <a class="nav-link" href="#">Features</a>
+              <a class="nav-link" href="#">About</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- navbar end -->
+      <!-- about start -->
+      <main class="container my-5 flex-grow-1">
+        <!-- Hero / Intro -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-8 text-center">
+            <h1 class="display-5 fw-bold mb-3">About HistoryByYear</h1>
+            <p class="lead text-muted">
+              HistoryByYear is an interactive web application that lets you pick
+              any year in history and instantly explore the major events,
+              notable births, and deaths that shaped it.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Major Events</h5>
+                <p class="card-text text-muted">
+                  Browse key historical milestones, discoveries, conflicts, and
+                  turning points from ancient times to the modern era.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Notable Births &amp; Deaths</h5>
+                <p class="card-text text-muted">
+                  See which leaders, scientists, artists, and historical figures
+                  entered or left the world during any given year.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Fast Year Lookup</h5>
+                <p class="card-text text-muted">
+                  Enter a specific year to pull structured historical records
+                  dynamically without reloading the page.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data & Tech Stack Section -->
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-body p-4">
+                <h2 class="h4 fw-bold mb-3">Powered by SlashYear</h2>
+                <p class="text-muted">
+                  All historical data on HistoryByYear is fetched live from the
+                  <a
+                    href="https://slashyear.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >SlashYear</a
+                  >
+                  JSON API (for example,
+                  <code>https://slashyear.com/api/year/1066.json</code>).
+                  SlashYear organizes historical timelines sourced from
+                  Wikipedia under the
+                  <a
+                    href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    CC BY-SA 4.0
+                  </a>
+                  license.
+                </p>
+                <h2 class="h4 fw-bold mt-4 mb-3">Built With</h2>
+                <ul class="text-muted mb-0">
+                  <li>
+                    <strong>HTML5 &amp; CSS3</strong> for semantic page
+                    structure
+                  </li>
+                  <li>
+                    <strong>Bootstrap 5</strong> for responsive layout and UI
+                    components
+                  </li>
+                  <li>
+                    <strong>JavaScript (Fetch API)</strong> for requesting and
+                    rendering live JSON data
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <a href="final.html" class="btn btn-dark px-4"
+                >Start Exploring Years</a
+              >
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-dark text-light py-3 mt-auto">
+        <div class="container text-center">
+          <small class="text-secondary">
+            &copy; 2026 HistoryByYear &middot; Data powered by
+            <a
+              href="https://slashyear.com"
+              class="text-light text-decoration-none"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SlashYear
+            </a>
+          </small>
+        </div>
+      </footer>
+      x
+      <!-- about end -->
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
