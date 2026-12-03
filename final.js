@@ -1,65 +1,50 @@
-function loadYear(year, cardNum) {
-  const linkEl = document.getElementById("link-" + cardNum);
-  const listEl = document.getElementById("list-" + cardNum);
+const loadYear = (year, card) => {
+  const link = document.getElementById(`link-${card}`);
+  const list = document.getElementById(`list-${card}`);
 
-  linkEl.textContent = year;
-  linkEl.href = "https://slashyear.com/" + year;
-  listEl.innerHTML = "";
+  link.textContent = year;
+  link.href = `https://slashyear.com/${year}`;
+  list.innerHTML = "";
 
-  fetch("https://slashyear.com/api/year/" + year + ".json")
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      let items = [];
-      if (Array.isArray(data.entries)) {
-        items = data.entries;
-      } else if (Array.isArray(data.sections)) {
-        data.sections.forEach(function (section) {
-          items = items.concat(section.entries || section.items || []);
+  fetch(`https://slashyear.com/api/year/${year}.json`)
+    .then((res) => res.json())
+    .then((data) => {
+      const items = data.entries || data.items || [];
+
+      if (data.sections) {
+        data.sections.forEach((section) => {
+          const heading = section.title || section.name || "";
+          const entries = section.items || section.entries || [];
+          entries.forEach((item) => items.push({ ...item, heading }));
         });
       }
 
-      const science = items.find(function (item) {
-        const text = (item && item.text ? item.text : "").toLowerCase();
-        return text.includes("science") || text.includes("discover");
-      });
+      const findEvent = (words) => {
+        const match = items.find((item) => {
+          const text =
+            `${item.text || item.title || ""} ${item.heading || ""} ${item.theme || ""} ${item.subject || ""}`.toLowerCase();
+          return words.some((word) => text.includes(word));
+        });
+        return match ? match.text || match.title : "None listed.";
+      };
 
-      const war = items.find(function (item) {
-        const text = (item && item.text ? item.text : "").toLowerCase();
-        return text.includes("war") || text.includes("battle");
-      });
-
-      listEl.innerHTML =
-        '<li class="list-group-item flex-fill"><strong>Science:</strong> ' +
-        (science ? science.text : "None listed.") +
-        "</li>" +
-        '<li class="list-group-item flex-fill"><strong>War:</strong> ' +
-        (war ? war.text : "None listed.") +
-        "</li>";
+      list.innerHTML = `
+        <li class="list-group-item"><strong>Science:</strong> ${findEvent(["science", "discover", "invent", "nobel", "space", "patent"])}</li>
+        <li class="list-group-item"><strong>War:</strong> ${findEvent(["war", "conflict", "battle", "treaty", "army", "military"])}</li>
+        <li class="list-group-item"><strong>Culture:</strong> ${findEvent(["culture", "art", "music", "film", "movie", "book", "novel", "sport", "olympic"])}</li>
+      `;
     });
-}
+};
 
-function getRandomYear() {
-  return Math.floor(Math.random() * (2026 - 1800 + 1)) + 1800;
-}
+const loadRandomYears = () => {
+  for (let i = 1; i <= 3; i++) {
+    loadYear(Math.floor(Math.random() * 227) + 1800, i);
+  }
+};
 
-function loadRandomYears() {
-  loadYear(getRandomYear(), 1);
-  loadYear(getRandomYear(), 2);
-  loadYear(getRandomYear(), 3);
-}
+[1900, 1950, 2000].forEach((year, i) => loadYear(year, i + 1));
 
-loadYear(1900, 1);
-loadYear(1950, 2);
-loadYear(2000, 3);
-
-const allYearsEl = document.getElementById("all-years");
+const allYears = document.getElementById("all-years");
 for (let year = 1900; year <= 2026; year++) {
-  allYearsEl.innerHTML +=
-    '<a href="https://slashyear.com/' +
-    year +
-    '" target="_blank" class="btn btn-outline-dark btn-sm">' +
-    year +
-    "</a>";
+  allYears.innerHTML += `<a href="https://slashyear.com/${year}" class="btn btn-outline-dark btn-sm">${year}</a>`;
 }
