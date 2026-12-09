@@ -9,7 +9,35 @@
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="bg-white text-dark">
+    <main class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h1 id="year-label" class="display-5 fw-normal mb-4"></h1>
+          <p id="year-lead" class="text-secondary lh-lg mb-5"></p>
+
+          <div id="sections-container"></div>
+        </div>
+      </div>
+    </main>
+    <template id="section-box">
+      <section class="mb-5">
+        <h2 class="h4 fw-normal border-bottom pb-2 mb-3"></h2>
+        <ul class="list-unstyled"></ul>
+      </section>
+    </template>
+
+    <template id="event-row">
+      <li class="mb-3">
+        <span></span>
+        <a
+          target="_blank"
+          class="small text-secondary text-decoration-none ms-1"
+          >source</a
+        >
+      </li>
+    </template>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="final.js"></script>
   </body>
 </html>

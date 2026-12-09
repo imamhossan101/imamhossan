@@ -1,9 +1,10 @@
 const loadYear = (year, card) => {
   const link = document.getElementById(`link-${card}`);
   const list = document.getElementById(`list-${card}`);
+  if (!link || !list) return;
 
   link.textContent = year;
-  link.href = `https://slashyear.com/${year}`;
+  link.href = `details.html?year=${year}`;
   list.innerHTML = "";
 
   fetch(`https://slashyear.com/api/year/${year}.json`)
@@ -38,13 +39,58 @@ const loadYear = (year, card) => {
 
 const loadRandomYears = () => {
   for (let i = 1; i <= 3; i++) {
-    loadYear(Math.floor(Math.random() * 227) + 1800, i);
+    loadYear(Math.floor(Math.random() * 127) + 1900, i);
   }
 };
 
-[1900, 1950, 2000].forEach((year, i) => loadYear(year, i + 1));
+if (document.getElementById("link-1")) {
+  [1900, 1950, 2000].forEach((year, i) => loadYear(year, i + 1));
+}
+
+//All years button
 
 const allYears = document.getElementById("all-years");
-for (let year = 1900; year <= 2026; year++) {
-  allYears.innerHTML += `<a href="https://slashyear.com/${year}" class="btn btn-outline-dark btn-sm">${year}</a>`;
+if (allYears) {
+  const btnClass = allYears.querySelector("a").className;
+  let html = "";
+  for (let year = 1901; year <= 2026; year++) {
+    html += `<a id="${year}" href="details.html?year=${year}" class="${btnClass}">${year}</a>`;
+  }
+  allYears.innerHTML += html;
+}
+
+//Details page
+const container = document.getElementById("sections-container");
+if (container) {
+  const params = new URLSearchParams(window.location.search);
+  const selectedYear = params.get("year") || "2000";
+
+  fetch(`https://slashyear.com/api/year/${selectedYear}.json`)
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (data) {
+      document.getElementById("year-label").textContent = data.label;
+      document.getElementById("year-lead").textContent = data.lead;
+
+      const sectionBox = document.getElementById("section-box");
+      const eventRow = document.getElementById("event-row");
+
+      data.sections.forEach(function (section) {
+        const newSection = sectionBox.content.cloneNode(true);
+        newSection.querySelector("h2").textContent = section.title;
+
+        const list = newSection.querySelector("ul");
+
+        section.items.forEach(function (item) {
+          const newEvent = eventRow.content.cloneNode(true);
+          newEvent.querySelector("span").textContent = item.text;
+          newEvent.querySelector("a").href = item.cite.url;
+
+          list.appendChild(newEvent);
+        });
+
+        container.appendChild(newSection);
+      });
+    });
 }
